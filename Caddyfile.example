@@ -1,0 +1,75 @@
+{
+    # Replace with your actual email address for Let's Encrypt certificates
+    email your-email@example.com
+}
+
+# WireGuard Easy web interface
+# Access your WireGuard admin panel at https://your-subdomain.duckdns.org
+{$DUCKDNS_SUBDOMAIN}.duckdns.org {
+    # Rate limiting to prevent brute force attacks
+    rate_limit {
+        zone dynamic {
+            key {remote_host}
+            events 10
+            window 1m
+        }
+    }
+    
+    reverse_proxy wg-easy:51821
+    # Add basic security headers
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+        X-Frame-Options "SAMEORIGIN"
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "strict-origin-when-cross-origin"
+    }
+}
+
+# Pi-hole web interface - LOCAL NETWORK ACCESS ONLY
+# SECURITY: Pi-hole is only accessible from your local network for enhanced security
+# Replace the IP address below with your server's actual local IP address
+# You can find your IP with: ip addr show (Linux) or ipconfig (Windows)
+#
+# Common network configurations:
+# For 192.168.1.x networks (most common home networks):
+https://192.168.1.8 {
+    reverse_proxy pihole:80
+    tls internal
+    # Add security headers
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+        X-Frame-Options "SAMEORIGIN"
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "strict-origin-when-cross-origin"
+    }
+}
+
+# For 192.168.0.x networks:
+# https://192.168.0.10 {
+#     reverse_proxy pihole:80
+#     tls internal
+#     header {
+#         Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+#         X-Frame-Options "SAMEORIGIN"
+#         X-Content-Type-Options "nosniff"
+#         Referrer-Policy "strict-origin-when-cross-origin"
+#     }
+# }
+
+# For 10.0.0.x networks:
+# https://10.0.0.10 {
+#     reverse_proxy pihole:80
+#     tls internal
+#     header {
+#         Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+#         X-Frame-Options "SAMEORIGIN"
+#         X-Content-Type-Options "nosniff"
+#         Referrer-Policy "strict-origin-when-cross-origin"
+#     }
+# }
+
+# Alternative: Direct HTTP access (less secure, but simpler)
+# Uncomment the line below if you prefer HTTP access without HTTPS
+# :8080 {
+#     reverse_proxy pihole:80
+# }

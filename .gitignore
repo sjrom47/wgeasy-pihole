@@ -1,0 +1,16 @@
+# Environment variables with secrets
+.env
+Caddyfile
+
+# Docker volumes (if using bind mounts)
+wireguard-data/
+pihole-data/
+duckdns-data/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
